@@ -1,6 +1,11 @@
 import pandas as pd
 import streamlit as st
+import sys
+from pathlib import Path
 
+ROOT_DIR = Path(__file__).resolve().parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 from src.classifier import predict_ticket, train_classifier
 from src.db import clear_all_tickets, fetch_recent_tickets, init_db, log_ticket
 from src.rag_engine import RAGEngine
