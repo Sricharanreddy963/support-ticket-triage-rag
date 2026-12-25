@@ -1,0 +1,27 @@
+[
+  {
+    "id": "account_sop.txt_c0",
+    "source": "account_sop.txt",
+    "text": "Title: Account Login and Password Reset\nWhen a customer cannot log in or is locked out:\n1. Ask them to click \"Forgot Password\" on the login page and check spam/junk folders.\n2. Accounts automatically unlock 30 minutes after 5 failed login attempts.\n3. If 2FA device is lost, escalate to Security Support with priority HIGH."
+  },
+  {
+    "id": "billing_sop.txt_c0",
+    "source": "billing_sop.txt",
+    "text": "Title: Failed Payment or Double Deduction\nWhen a customer reports a failed transaction or double deduction:\n1. Ask for the Transaction ID and date of payment.\n2. Reassure the customer that failed payments auto-refund within 3 to 5 business days.\n3. If the refund has not arrived after 5 business days, escalate the ticket to the Finance Team with priority HIGH."
+  },
+  {
+    "id": "billing_sop.txt_c1",
+    "source": "billing_sop.txt",
+    "text": "ority HIGH."
+  },
+  {
+    "id": "refund_sop.txt_c0",
+    "source": "refund_sop.txt",
+    "text": "Title: Refund Request Policy\nCustomers can request a refund within 14 days of purchase if the service was unused.\n1. Ask for the Order ID and reason for refund.\n2. Inform the customer that approved refunds return to the original payment method in 5 to 7 business days.\n3. Partial usage refunds require Manager Approval."
+  },
+  {
+    "id": "technical_sop.txt_c0",
+    "source": "technical_sop.txt",
+    "text": "Title: App Crash or Slow Performance\nWhen a user reports crashes, freezes, or errors:\n1. Ask for their device model, OS version, and app version.\n2. Suggest clearing app cache, restarting the device, and updating to the latest version.\n3. If the error code starts with ERR-5, escalate to the Engineering Team immediately."
+  }
+]
