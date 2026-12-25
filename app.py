@@ -42,7 +42,20 @@ st.markdown(
         padding-top: 1.75rem;
         padding-bottom: 3rem;
     }
-
+    .draft-box {
+    white-space: pre-line;
+    }
+    .block-container {
+    padding-top: 3.75rem !important;
+}
+.df-header {
+    overflow: visible;
+    min-height: 56px;
+}
+.df-title {
+    line-height: 1.3 !important;
+    overflow: visible !important;
+}
     /* Sidebar matches dark canvas */
     [data-testid="stSidebar"], [data-testid="stSidebar"] > div {
         background-color: var(--panel) !important;
@@ -195,6 +208,43 @@ st.markdown(
 
 if "ticket_input" not in st.session_state:
     st.session_state.ticket_input = ""
+
+CUSTOMER_TEMPLATES = {
+    "billing_sop.txt": (
+        "Hi there,\n\n"
+        "We're sorry your payment had an issue. Failed UPI or card deductions usually reverse "
+        "automatically within 3-5 business days. Please share your Transaction ID and payment "
+        "date, and if it hasn't reversed after 5 business days, we'll escalate it to our "
+        "Finance team as high priority."
+    ),
+    "refund_sop.txt": (
+        "Hi there,\n\n"
+        "We've received your refund request. Unused subscriptions within 14 days of purchase "
+        "qualify for review, and approved refunds return to your original payment method "
+        "within 5-7 business days."
+    ),
+    "account_sop.txt": (
+        "Hi there,\n\n"
+        "To help with your account access or 2FA issue, please confirm your registered email "
+        "address so we can send a security verification/reset link. Repeated lockouts may "
+        "require a quick safety check."
+    ),
+    "technical_sop.txt": (
+        "Hi there,\n\n"
+        "Sorry you're hitting an error. Please share your app version, device/OS, and the "
+        "steps right before it happened so our team can investigate and share a workaround."
+    ),
+}
+
+def build_customer_reply(source: str | None, sop_text: str) -> str:
+    if source and source in CUSTOMER_TEMPLATES:
+        return CUSTOMER_TEMPLATES[source]
+    return (
+        "Hi there,\n\n"
+        "Thanks for reaching out. Here is the relevant guidance from our support team:\n"
+        f"{sop_text}"
+    )
+
 if "last_result" not in st.session_state:
     st.session_state.last_result = None
 
@@ -302,11 +352,7 @@ with tab_triage:
                 else:
                     best = retrieved[0]
                     status = "AUTO_DRAFTED"
-                    reply = (
-                        f"Reference: {best['source']}\n\n"
-                        f"{best['text']}\n\n"
-                        "Please share your reference ID so an agent can verify and close this."
-                    )
+                    reply = build_customer_reply(best["source"], best["text"])
 
             top_source = retrieved[0]["source"] if retrieved else None
             row_id = log_ticket(
