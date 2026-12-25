@@ -201,10 +201,34 @@ st.markdown(
         border: 1px solid var(--border) !important;
         border-radius: 8px !important;
     }
+
+    .df-header {
+        background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.14), transparent 48%);
+        overflow: visible;
+        min-height: 56px;
+    }
+    .pill-cat { border-width: 1px; border-style: solid; }
+    .draft-box {
+        background: linear-gradient(180deg, #121A2B 0%, #0F1624 100%) !important;
+        border-top: 3px solid var(--cat-color, #60A5FA) !important;
+        white-space: pre-line !important;
+    }
+    .draft-box.escalated {
+        border-top-color: #FBBF24 !important;
+        background: linear-gradient(180deg, #1C170C 0%, #121622 100%) !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
+
+CATEGORY_ACCENTS = {
+    "Billing": ("#38BDF8", "rgba(56, 189, 248, 0.14)"),
+    "Refund": ("#A78BFA", "rgba(167, 139, 250, 0.14)"),
+    "Account": ("#F59E0B", "rgba(245, 158, 11, 0.14)"),
+    "Technical": ("#34D399", "rgba(52, 211, 153, 0.14)"),
+}
 
 if "ticket_input" not in st.session_state:
     st.session_state.ticket_input = ""
@@ -453,9 +477,9 @@ with tab_log:
         ch1, ch2 = st.columns(2)
         with ch1:
             st.caption("By category")
-            st.bar_chart(view_df["category"].value_counts(), color="#60A5FA")
+            st.bar_chart(view_df["category"].value_counts(), color="#38BDF8")
         with ch2:
             st.caption("By status")
-            st.bar_chart(view_df["status"].value_counts(), color="#34D399")
+            st.bar_chart(view_df["status"].value_counts(), color="#A78BFA")
 
         st.dataframe(view_df, use_container_width=True, hide_index=True)  
